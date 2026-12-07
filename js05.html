@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    [data-val] {
+        border: 2px dotted red;
+    }
+</style>
+
+<script>
+    window.onload = function() {
+        let header = document.createElement('h1')   //h1 태그를 만든다는 의미 (눈에 안보이는 메모리 영역에 만드는 것)
+        header.style.border = "2px solid black";
+        header.style.color = "orange";
+        header.style.width = "500px";
+        header.innerHTML   = "펭귄 사진";
+        
+        // document.body.appendChild(header);
+        console.log(header);
+        console.dir(header);
+        document.body.prepend(header);
+
+        let img2 = document.createElement('img');
+        img2.setAttribute('id','img2')
+        img2.setAttribute('src','images/Penguins.jpg');
+        img2.setAttribute('width', 500);
+        img2.setAttribute('height', 350);
+
+
+        document.body.appendChild(img2);
+       
+
+        let img3 = document.createElement('img');
+        img3.src = 'images/Penguins.jpg';
+        img3.width = 500;
+        img3.height = 350;
+        img3['data-val'] = "hehehe123";
+        document.body.appendChild(img3);
+
+    } // html은 내가 js에서 만들어서 넣을 수 있다.
+
+</script>
+<body>
+    <!--html 속성쓸때는 단위 빼고 숫자만 -->
+    <img src="images/Penguins.jpg" alt="펭귄 사진"
+    width="500" 
+    height="350" data-val="haha123" id="img1"> <!--html 자체의 속성 data- 뒤에 자유롭게 원하는 이름을 붙일 수 있음-->
+    <img id="img2">
+
+</body>
+</html>

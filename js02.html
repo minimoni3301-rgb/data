@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div {
+            border: 1px solid blue;
+        }
+    </style>
+</head>
+<body>
+    <h2>Java Script 연습</h2>
+    <div></div>
+    <button id="btm1">click</button>
+    <script>
+        let val;
+        console.log(val); //undefined:값을 넣은 적이 없다.
+        let val2 =null; // 값을 찾을 수 없다.
+        console.log(val2);
+ 
+
+        // js object 자바스크립트 객체
+        // 객체 : type과 이름이 다른 여러 변수를 한개의 변수로 묶는 방법
+        let singer = {
+            num:1,
+            name:"이문세",
+            title:"붉은노을",
+            age:60
+        };
+
+        console.log(singer.name);
+        console.log(singer);
+        console.log(JSON.stringify(singer));
+        //stringify : 문자열 형태로 변환하는 기능
+
+        const btm1El = document.getElementById("btm1");
+        btm1El.onclick=function() {
+            alert("버튼 클릭");
+            const divEl = document.querySelector("div");
+            divEl.innerHTML="hello";
+            divEl.style = "border: 10px groove red"
+        }
+    </script>
+</body>
+</html>

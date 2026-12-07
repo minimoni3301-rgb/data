@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+        <script>
+        let today = new Date();
+        console.log(today);
+        console.dir(today);
+        console.log(today.toString());
+        console.log(today.toLocaleString());
+
+        let yyyy = today.getFullYear();
+        let mm =today.getMonth(); //월은 0~11까지이므로 +1 해주기
+        let dd =today.getDate();
+        let hh =today.getHours(); //00 ~ 23
+        let m = today.getMinutes(); // 00 ~ 59
+        let s = today.getSeconds(); // 00~ 59
+        let ms = today.getMilliseconds(); // 1/1000
+        let wd = today.getDay();          // 0~6(일~토)
+        console.log(yyyy);
+        console.log(mm+1);
+        console.log(dd);
+        console.log(hh);
+        console.log(m);
+        console.log(s);
+        console.log(ms);
+        console.log(wd);
+
+        let weekday = ["일","월","화","수","목","금","토"]
+        let msg = `
+        ${yyyy}년 ${mm+1}월 ${dd}일 ${weekday[wd]}요일
+        ${hh}시 ${m}분 ${s}초
+        `
+        //alert(msg);
+
+        //화면이 그려지면 이벤트를 연결하라
+        window.onload = function() {
+            const bodyEls = document.getElementsByTagName('body'); // 배열로 결과가 나옴
+        bodyEls[0].innerHTML +='<h1>' + msg + '<h1>';
+        }
+        
+    </script>
+   
+</head>
+<body>
+    대한민&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;국
+
+</body>
+</html>
