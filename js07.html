@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <div id="output"></div>
+    
+    <script>
+        const outputEl = document.querySelector("#output");
+
+
+        // 함수의 인자가 함수 : callback 함수 
+        // setInterval(익명 함수 fuction(){}, 시간(1/1000))
+        // 시간이 지나면 함수를 반복적으로 자동으로 호출한다.
+        let id = setInterval( function() {
+            outputEl.innerHTML = (new Date()).toLocaleString();
+        }, 1000); 
+
+        //toLocalString 의 역할
+        //1) 숫자에 천 단위 , 쉼표 찍기 
+        //2) 날짜를 한국식 표기법으로 바꾸기 
+       
+   
+        // 익명함수 fuction() {} == 람다식 () => {}
+        // setTimeout (함수,시간) : 시간 이후에 한번만 작동
+        setTimeout( () => {
+            clearInterval(id)
+        }, 5* 1000);
+        // setInterval로 설정한 실행을 멈추는 내장 함수
+        
+    </script>
+</body>
+</html>
+

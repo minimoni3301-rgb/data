@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        const arr =["Car", "banana", "Bowl", "bicycle"];
+        const arr2 =[];
+        const arr3 =[];
+        
+        console.log(arr);
+        //대문자로 변경해서 출력
+        for (const el of arr) {
+            arr2.push(el.toUpperCase())
+    }
+
+    console.log(arr2);
+
+    arr.forEach( function( el ) {
+        arr3.push(el.toLowerCase())
+    })
+    console.log(arr3);
+
+    const arr4 = arr.map(function(el){
+        return el.toUpperCase()
+    })
+
+
+    //for Each는 배열을 만들어서 push해야하고
+    // map은 return으로 배열에 직접 넣어준다. 
+    </script>
+</body>
+</html>

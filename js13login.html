@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+</head>
+<body>
+<!--onsubmit="return false" submit이 실행되지 않음-->
+<form action="loginaction.jsp" method="get"> 
+    <div id="login">
+        <label for="uid">아이디</label>
+        <input type="text" name="uid" value="sky"><br>
+        <label for="pwd">암호</label>
+        <input type="password" name="pwd" value="1234"><br>
+    
+        <input class="btn btn-primary" type="submit">
+        <input class="btn btn-secondary" type="button" value="로그인"> <!--보내는 기능이 없음 (id 중복확인)-->
+        <button class="btn btn-success" type="submit">로그인</button><!--기본적으로 submit역할을 함-->
+        <button class="btn btn-dark" type="button">로그인</button>
+        <input type="image"> <!--전송 능력이 있음-->
+        <a class="btn btn-light" href="https://naver.com">로그인</a><!--js가 필요-->
+    </div>
+</form>
+
+<script>
+  const formEl = document.querySelector("form");
+  formEl.addEventListener("submit", function(e) {
+    const uidEl = document.querySelector('[name="uid"]');
+    const pwdEl = document.querySelector('[name="pwd"]');
+    if (uidEl.value.trim() == "") {
+    alert("아이디를 입력하세요")
+    uidEl.focus();
+    e.preventDefault(); // 기본 이벤트를 취소함
+  } else {
+    if(pwd.value.trim() =="") {
+      alert("비밀번호를 입력하세요")
+      pwdEl.focus();
+    e.preventDefault();
+    }
+  }
+  })
+
+  // a tag를 submit으로 버튼처럼 사용하기
+  // 기본 이벤트를 무시한다. href="" 이동을 막겠다.
+  const aEl = document.querySelector("a");
+  aEl.addEventListener('click', function(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    document.forms[0].action = "loginaction.jsp";
+    document.forms[0].submit();
+  })
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4" crossorigin="anonymous"></script>
+</body>
+</html>

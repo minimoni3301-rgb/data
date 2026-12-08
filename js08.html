@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div, h1, p {
+            border: 1px, solid blue;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>이벤트 버블링 : 이벤트는 상위로 전달된다.</h2>
+    <div onclick="alert('outer div1')">
+        <div onclick="alert('inner div2')">
+            <h1 onclick="alert('h1 click')">
+                <p onclick="alert('p click')">
+                    hello
+                </p>
+            </h1>
+        </div>
+    </div>
+</body>
+</html>

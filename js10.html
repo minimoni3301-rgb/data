@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" width="800" height="300">
+        <tr> <!--가로 줄(행)-->
+            <td>1</td><td>2</td><td>3</td>
+        </tr>
+        <tr>
+            <td>4</td><td>5</td><td>6</td>
+        </tr>
+        <tr>
+            <td>7</td><td>8</td><td>9</td>
+        </tr>
+        <tr>
+            <td>10</td><td>11</td><td>12</td>
+        </tr>
+    </table>
+
+    
+
+    <script>
+
+        // addEventListener("click", function(){})
+        // removeEventListener("click", argument.callee) 이벤트 지우는 방법 
+       const tdList = document.getElementsByTagName("td");
+        console.log(tdList);
+
+        //12개의 td에 onclick event 연결
+        for( let i=0; i < tdList.length;i++) {
+            //onclick 은 마우스 왼쪽 버튼만 인식한다.
+            //onmouseup : 버튼 종류를 구분한다. (0,1,2)
+            // 0: 왼쪽 , 1:가운데, 2:오른쪽
+            //event는 매개변수
+            tdList[i].onclick = function(event) {
+               alert(event.target.innerHTML);
+                this.onclick = null; // 한번만 클릭된다. 즉, 이벤트 초기화
+                // alert(this.innerHTML); this == event.target
+            }}
+                //for each
+                /*for(let i in tdList) {
+                    tdList[i].onclick = function() {
+                        alert(tdList[i].innerHTML);
+                    }
+                }
+/*
+                for(const td of tdList) {
+                    td.onclick = function() {
+                        alert(td.innerHTML);
+                    }
+                }
+                */
+               /*
+                const tdList = document.querySelectorAll("td");
+                tdList.forEach(function( td ) {
+                    console.log(td);
+                    td.onclick = function() {
+                        
+                        alert(td.innerHTML);
+                    }
+                })*/
+            
+        
+    </script>
+</body>
+</html>

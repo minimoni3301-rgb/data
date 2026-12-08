@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        //js 객체 : {} -> new없이 data가 생성됨 
+        var product = {
+            제품명 : '새우깡',
+            유형 : "스낵",
+            성분 : ["새우조금", "밀가루", "설탕"],
+            무게 : 300,
+            제조사 : "농심",
+            출력 : function() {
+                let msg = "";
+                msg    += this.제품명 + ","
+                msg    += this.유형 + ","
+                msg    += this.무게 + ","
+                alert(msg);
+            }
+        }
+        product.제조일 = new Date() //객체에 속성이 추가됨
+        console.log(product);
+        product.출력();
+        alert(product.제품명 + product.제조일.toLocaleDateString());
+
+        let msg = JSON.stringify(product) //객체를 json으로 변경 
+        //alert(msg);
+        console.log(msg)
+
+        let productObj = JSON.parse(msg);// json을 js object객체로 변환
+        console.log(productObj);
+        productObj.인쇄 = function() {
+            alert("인쇄됩니다.");
+        }
+        productObj.인쇄();
+
+        //json은 data만 남는다. 
+    </script>
+
+</head>
+<body>
+    
+</body>
+</html>
