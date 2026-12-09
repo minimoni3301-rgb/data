@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        #main {
+            width: 80%; margin: 0 auto;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        table {
+            width: 100%;
+        }
+        th:nth-of-type(1) {width: 25%;}
+        th:nth-of-type(2) {width: 25%;}
+        th:nth-of-type(3) {width: 25%;}
+        th:nth-of-type(4) {width: 25%;}  /*th { width: 25%} 로 해도됨*/
+
+        tr:not(:first-child):hover {
+            background-color: aqua;
+        }
+
+
+    </style>
+    <script>
+        // 빈 객체 배열
+        let persons = []
+
+        // 생성자 함수
+        function Person (name, email, tel, bday) {
+                this.name=name
+                this.email=email
+                this.tel=tel
+                this.bday=bday
+
+                let today = new Date();
+                let bYear = bday.substring(0,4);
+
+                this.age= today.getFullYear() - bYear;
+
+               /* this.toString = function() {
+                    let tag = "<tr>"
+                    tag     += "<td>" + this.name +"</td>"    
+                    tag     += "<td>" + this.email +"</td>"    
+                    tag     += "<td>" + this.tel +"</td>"    
+                    tag     += "<td>" + this.age +"</td>"    
+                    tag += "</tr>"
+                    return tag;
+                }*/  // 이렇게 하면 컴퓨터 메모리가 낭비됨 보통 생성자 안에 함수는 프로토타입으로 밖으로 뺀다.
+        }
+
+        Person.prototype.toString = function() {
+                    let tag = "<tr>"
+                    tag     += "<td>" + this.name +"</td>"    
+                    tag     += "<td>" + this.email +"</td>"    
+                    tag     += "<td>" + this.tel +"</td>"    
+                    tag     += "<td>" + this.age +"</td>"    
+                    tag += "</tr>"
+                    return tag; }
+
+        function header () {
+            let tag = "<tr>"
+            tag     += "<th>"+ "이름" + "</th>"
+            tag     += "<th>"+ "이메일" +"</th>"
+            tag     += "<th>"+ "전화" +"</th>"
+            tag     += "<th>"+ "나이" +"</th>"
+            tag     +="</tr>"
+            return tag; //완성된 tag값을 호출한 header로 보낸다 
+            //th는 제목이란 의미라서 볼드해지고 중앙에 배치됨
+        }
+
+        function displayList() {
+            const list = document.querySelector("#list");
+            let tag    = ''
+            tag        += header();
+
+            for (const person of persons) {
+                tag  += person.toString();
+            }
+            list.innerHTML = tag;
+        }
+        
+        window.onload = function () {
+            const btnAddEl   =   document.querySelector("#addbt")
+            const name   =   document.querySelector("#name")
+            const email   =   document.querySelector("#email")
+            const tel   =   document.querySelector("#tel")
+            const date   =   document.querySelector("#bday")
+            const table  =   document.querySelector("#list")
+
+            btnAddEl.addEventListener ("click", function(){
+                let person = new Person (name.value, email.value, tel.value, date.value)
+                persons.push (person)
+
+                displayList()
+            })
+
+            //클릭한 td를 찾고 안에 있는 값을 읽어라 
+            table.addEventListener("click", function(e) {
+                    let tg = e.target;
+
+                    if(tg.tagName == "TD") {
+                        alert(tg.textContent);
+                    }
+            })
+        }
+        // if(e.target.tagName == "TD") { alert(e.target.textContent) }
+        // tagName은 무조건 대문자만 반환
+       
+        
+        
+    </script>
+</head>
+<body>
+    <div id="main">
+    <h2>고객 정보</h2>
+    이름   <input type="text"  id="name">  &nbsp;&nbsp;
+    이메일 <input type="email" id="email"> &nbsp;&nbsp;
+    전화   <input type="tel"   id="tel">   &nbsp;&nbsp;
+    생일   <input type="date"  id="bday" value="2026-12-09">  &nbsp;&nbsp; <!--placeholder 사용가능-->
+    <input type="button" id="addbt" value="add">
+    <hr>
+    <table id="list"></table>
+    </div>
+</body>
+</html>

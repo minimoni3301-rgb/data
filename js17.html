@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Click</button>
+    <div></div>
+
+
+
+    <script>
+        const button = document.querySelector("button");
+        const div    = document.querySelector("div")
+        button.addEventListener ("click", function() {
+            div.innerHTML = "<h2>hello</h2>"
+            event.stopPropagation();
+        })
+        
+        // 동적으로 생성된 tag에 이벤트를 걸 때 
+        // 부모 요소를 찾아서 이벤트를 걸기
+        const hello = document.querySelector("body") //부모를 검색하기
+        hello.onclick = function(e) {
+            alert(e.target.innerHTML);
+          
+        }
+    </script>
+</body>
+</html>

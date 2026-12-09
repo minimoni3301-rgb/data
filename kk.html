@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>복습을 시작하려면 아래 버튼을 누르세요</p>
+    <button id="study">복습하기</button>
+</body>
+<script>
+   let studyEl=document.querySelector("#study");
+   let one = document.querySelector("p");
+   let score=0;
+   function totalscore() {
+        score = score +1;
+   }
+
+   if (score >=3) {
+     one.innerHTML ="잘하고 있어요!"
+   } else {
+     one.innerHTML ="한번 더 해봐요!"
+   }
+</script>
+</html>

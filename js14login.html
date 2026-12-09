@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    var str1 = "window는 나쁜 운영체제 입니다\nwindow는 어려워요"
+    alert(str1)
+    var str2 = str1.replace("window", "linux")
+    alert(str2)
+    var str3 = str1.replace(/window/gim, "linux") // 나누기 /  / 사이에 들어가는 것을 패턴매칭이라고함.
+    alert(str3)
+    // 패턴매칭 (/문자열/gim)
+    // g:여러번, i:대소문자 무시 m:여러줄
+
+</script>
+<body>
+    
+</body>
+</html>
